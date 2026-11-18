@@ -149,7 +149,7 @@ Omstrukturert fra én lang side til oversikt + tre undersider.
 
 ### `/baner/bordtennis` – detaljside:
 
-- [x] `src/pages/baner/bordtennis.astro` – Om tilbudet, tilgang (Rolf Otto Østenstad), kart
+- [x] `src/pages/baner/bordtennis.astro` – Om tilbudet, tilgang (Rune Sundbø), kart
 - [x] Holstad skole, hele året, krever medlemskap
 
 ### `/baner/padel` – detaljside:
