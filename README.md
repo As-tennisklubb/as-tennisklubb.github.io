@@ -53,6 +53,8 @@ flowchart TD
 
 Nyhetsartikler redigeres via [Pages CMS](https://pagescms.org). Der kan man skrive nye artikler, laste opp bilder og velge kategorier – uten å jobbe direkte i kode. Når en artikkel lagres, havner den som en fil i GitHub-repoet, og nettsiden bygges automatisk på nytt.
 
+Velg «Lagre som utkast» for å holde artikkelen utenfor nettstedet og RSS. Utkastet ligger fortsatt i GitHub-repoet. Fjern avkrysningen og lagre for å publisere ved neste bygg.
+
 ### Arrangementer
 
 Arrangementer opprettes og redigeres i Banebooking – ikke på nettsiden. Når nettsiden bygges, henter den inn arrangementene og viser dem på forsiden og arrangementssiden. Nye arrangementer dukker opp ved neste bygg, som skjer automatisk hver natt eller når noe annet endres i repoet.
@@ -105,7 +107,7 @@ Tailwind leser også Markdown i repoet. Et ord som `visible` i dokumentasjonen k
 ### Innhold og data i Astro
 
 - **Fast innhold** ligger i [src/pages](src/pages), med felles navigasjon og bunntekst i [Layout.astro](src/layouts/Layout.astro).
-- **Nyheter** ligger i [src/content/news](src/content/news), med opplastinger i [public/uploads](public/uploads). Sammenhold [feltene i Pages CMS](.pages.yml) med [Astro-skjemaet](src/content.config.ts) ved feltendringer. Sjekk forsiden, [nyhetslisten og artiklene](src/pages/nyheter) og [RSS](src/pages/rss.xml.js). Bare RSS filtrerer eksplisitt bort `draft` i dag.
+- **Nyheter** ligger i [src/content/news](src/content/news), med opplastinger i [public/uploads](public/uploads). Sammenhold [feltene i Pages CMS](.pages.yml) med [Astro-skjemaet](src/content.config.ts) ved feltendringer. Forsiden, [nyhetslisten og artikkelsidene](src/pages/nyheter) og [RSS](src/pages/rss.xml.js) bruker [getPublishedNews](src/lib/getPublishedNews.ts). Bare `draft: true` utelates. Test publiseringsregelen med `node --test scripts/news.test.mjs`.
 - **Arrangementer** hentes ved bygg. [fetchEvents.ts](src/lib/events/fetchEvents.ts) bruker [mapPublicEvent.ts](src/lib/events/mapPublicEvent.ts), utelater passerte arrangementer og sorterer etter startdato. Ved hentefeil får sidene en tom liste. Da utelater [forsiden](src/pages/index.astro) seksjonen, [oversikten](src/pages/arrangementer.astro) viser «Ingen kommende arrangementer» og [detaljsidene](src/pages/arrangementer) uteblir. Et vellykket bygg bekrefter derfor ikke datatilgang.
 
 ### Flergrensarbeidet

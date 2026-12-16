@@ -1,5 +1,6 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
+import { getPublishedNews } from "../../lib/getPublishedNews";
 import Layout from "../../layouts/Layout.astro";
 import Heading from "../../components/ui/Heading.astro";
 import BodyLong from "../../components/ui/BodyLong.astro";
@@ -9,7 +10,7 @@ import AttachmentList from "../../components/content/AttachmentList.astro";
 import DetailPageLayout from "../../components/layout/DetailPageLayout.astro";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("news");
+  const posts = await getPublishedNews();
 
   return posts.map((post) => ({
     params: { id: post.id },
