@@ -61,6 +61,13 @@ Arrangementer opprettes og redigeres i Banebooking – ikke på nettsiden. Når 
 
 Sider som baner, medlemskap, om klubben og kontakt redigeres direkte i filene i dette GitHub-repoet. Dette krever tilgang til repoet og kjennskap til kodebasen.
 
+### Slik skriver vi på nettstedet
+
+- Start med det leseren trenger å vite. Forklar så hvordan tilbudet fungerer, gi praktiske detaljer og vis neste steg.
+- Skriv vennlig, direkte og aktivt. Bruk enkle ord, korte setninger og forklar forkortelser første gang. Unngå byråkratspråk.
+- Begrens avsnitt til tre–fem linjer. Bruk mellomtitler, punktlister og utheving for å gjøre viktig informasjon lett å finne.
+- La lenketeksten beskrive målet. Start knappetekster med verb, som «Book bane» eller «Kontakt klubben». Gi korte, konkrete feilmeldinger som hjelper leseren videre.
+
 ---
 
 ## Tilgang og roller
@@ -75,13 +82,36 @@ Avhengig av hva du skal gjøre, trenger du ulik tilgang:
 
 ---
 
+## Utvikling
+
 <details>
-<summary><strong>For utviklere: lokal utvikling</strong></summary>
+<summary><strong>Lokalt oppsett, kontroller og datakilder</strong></summary>
+
+Se [package.json](package.json) for Node- og npm-krav og tilgjengelige skript.
 
 ```sh
 npm install     # Installer avhengigheter
 npm run dev     # Start lokal utviklingsserver (localhost:4321)
+npm run check   # Astro, ESLint, Prettier og designkontroll
 npm run build   # Bygg nettsiden for produksjon
 ```
+
+`npm run format` skriver til filer. [GitHub-arbeidsflyten](.github/workflows/deploy.yml) utløser et nytt bygg hos Cloudflare og kjører ingen av kontrollene selv.
+
+[Designkontrollen](scripts/design-lint.js) sjekker utvalgte mønstre i `src/pages/`. Feil stopper kontrollen, advarsler gjør det ikke. Sjekk komponenter, layout og [visuelle krav](docs/design.md) manuelt.
+
+Tailwind leser også Markdown i repoet. Et ord som `visible` i dokumentasjonen kan derfor endre generert CSS uten at noen side bruker klassen.
+
+### Innhold og data i Astro
+
+- **Fast innhold** ligger i [src/pages](src/pages), med felles navigasjon og bunntekst i [Layout.astro](src/layouts/Layout.astro).
+- **Nyheter** ligger i [src/content/news](src/content/news), med opplastinger i [public/uploads](public/uploads). Sammenhold [feltene i Pages CMS](.pages.yml) med [Astro-skjemaet](src/content.config.ts) ved feltendringer. Sjekk forsiden, [nyhetslisten og artiklene](src/pages/nyheter) og [RSS](src/pages/rss.xml.js). Bare RSS filtrerer eksplisitt bort `draft` i dag.
+- **Arrangementer** hentes ved bygg. [fetchEvents.ts](src/lib/events/fetchEvents.ts) bruker [mapPublicEvent.ts](src/lib/events/mapPublicEvent.ts), utelater passerte arrangementer og sorterer etter startdato. Ved hentefeil får sidene en tom liste. Da utelater [forsiden](src/pages/index.astro) seksjonen, [oversikten](src/pages/arrangementer.astro) viser «Ingen kommende arrangementer» og [detaljsidene](src/pages/arrangementer) uteblir. Et vellykket bygg bekrefter derfor ikke datatilgang.
+
+### Flergrensarbeidet
+
+[Flergrensplanen](docs/flergrens-implementasjon.md) er historikk. Dagens meny lenker direkte til [idrettssidene](src/pages/baner), og [den gamle baneadressen](src/pages/baner.astro) videresender til tennis. Planens padelstatus er utdatert.
+
+Planen lar varigheten av bordtennissamarbeidet stå åpen. Filtrering, idrettsikoner i menyen og egne landingssider var valgfrie forslag. Et mulig testtillegg for gren i det offentlige svaret hører til i Banebooking.
 
 </details>
